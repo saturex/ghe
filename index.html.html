@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechner</title>
+  <style>
+    :root{
+      --bg:#f4f7f2; --card:#fff; --text:#1f2a22; --muted:#68736a;
+      --line:#dfe7df; --accent:#2f6f44; --accent2:#e8f2eb;
+      --shadow:0 10px 30px rgba(25,45,30,.08); --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:radial-gradient(circle at top left,rgba(47,111,68,.10),transparent 30%),var(--bg);
+      color:var(--text)
+    }
+    .wrap{width:min(1100px,calc(100% - 28px));margin:32px auto 56px}
+    .hero{display:flex;gap:18px;align-items:end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+    h1{margin:0 0 6px;font-size:clamp(28px,4vw,42px);letter-spacing:-.03em}
+    .subtitle{color:var(--muted);margin:0;max-width:750px;line-height:1.5}
+    .dateBox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+    .dateBox label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+    .dateBox input{border:0;outline:0;font:inherit;color:var(--text);background:transparent}
+    .notice{background:#fff7dd;border:1px solid #f0dfa4;border-radius:14px;padding:13px 15px;margin-bottom:20px;color:#5d5127;line-height:1.45}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .cardHead{padding:20px 22px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .stallTitle{margin:0;font-size:24px}
+    .badge{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:999px;padding:6px 10px}
+    .content{padding:20px 22px 22px}
+    .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    label{font-size:13px;font-weight:700}
+    .hint{font-size:11px;color:var(--muted);font-weight:500}
+    input[type="number"]{width:100%;border:1px solid var(--line);background:#fbfcfb;border-radius:12px;padding:13px 14px;font-size:18px;outline:none;transition:.15s ease}
+    input[type="number"]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,68,.12);background:#fff}
+    .formula{margin-top:18px;background:#f8faf8;border:1px dashed #cdd9cf;border-radius:12px;padding:12px 13px;color:#536058;font-size:13px;line-height:1.5}
+    .result{margin-top:16px;background:linear-gradient(135deg,#285f3b,#357c4c);color:#fff;border-radius:15px;padding:18px}
+    .resultLabel{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-bottom:5px}
+    .resultValue{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.03em}
+    .resultSmall{margin-top:5px;font-size:12px;opacity:.8}
+    .actions{display:flex;gap:10px;margin-top:16px}
+    button{border:0;border-radius:11px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer}
+    .secondary{background:#eef2ef;color:#334038}
+    .footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.5}
+    @media (max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Rechner</h1>
+      <p class="subtitle">Zwei voneinander unabhängige Berechnungen.</p>
+    </div>
+    <div class="dateBox">
+      <label for="datum">Datum</label>
+      <input id="datum" type="date">
+    </div>
+  </div>
+
+  <div class="notice"><strong>Formel:</strong> Paletten × 10.800 − Anbruch Start × 180 + Anbruch Ende × 180 + Zusatz</div>
+
+
+  <div class="notice" style="margin-top:-8px;">
+    <strong>Beispiel:</strong> 3 × 10.800 − 34 × 180 + 56 × 180 + 710 = <strong>37.070</strong>
+  </div>
+
+  <section class="grid">
+    <article class="card" data-rechner="1">
+      <div class="cardHead">
+        <h2 class="stallTitle">Rechner 1</h2>
+        <span class="badge">unabhängig</span>
+      </div>
+      <div class="content">
+        <div class="fields">
+          <div class="field">
+            <label>Anbruch Start <span class="hint">z. B. 34</span></label>
+            <input class="start" type="number" min="0" step="1" value="0" placeholder="34">
+          </div>
+          <div class="field">
+            <label>Paletten <span class="hint">z. B. 3</span></label>
+            <input class="paletten" type="number" min="0" step="1" value="0" placeholder="3">
+          </div>
+          <div class="field">
+            <label>Anbruch Ende <span class="hint">z. B. 56</span></label>
+            <input class="ende" type="number" min="0" step="1" value="0" placeholder="56">
+          </div>
+          <div class="field">
+            <label>Zusatz <span class="hint">z. B. 710</span></label>
+            <input class="sekunda" type="number" min="0" step="1" value="0" placeholder="710">
+          </div>
+        </div>
+
+        <div class="formula">
+          <strong>Rechenweg:</strong><br>
+          Paletten × 10.800 − Anbruch Start × 180 + Anbruch Ende × 180 + Zusatz
+          <div class="liveFormula"></div>
+        </div>
+
+        <div class="result">
+          <div class="resultLabel">Ergebnis</div>
+          <div class="resultValue">0</div>
+          <div class="resultSmall">Berechneter Wert</div>
+        </div>
+
+        <div class="actions">
+          <button class="secondary resetBtn" type="button">Zurücksetzen</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-rechner="2">
+      <div class="cardHead">
+        <h2 class="stallTitle">Rechner 2</h2>
+        <span class="badge">unabhängig</span>
+      </div>
+      <div class="content">
+        <div class="fields">
+          <div class="field">
+            <label>Anbruch Start <span class="hint">z. B. 34</span></label>
+            <input class="start" type="number" min="0" step="1" value="0" placeholder="34">
+          </div>
+          <div class="field">
+            <label>Paletten <span class="hint">z. B. 3</span></label>
+            <input class="paletten" type="number" min="0" step="1" value="0" placeholder="3">
+          </div>
+          <div class="field">
+            <label>Anbruch Ende <span class="hint">z. B. 56</span></label>
+            <input class="ende" type="number" min="0" step="1" value="0" placeholder="56">
+          </div>
+          <div class="field">
+            <label>Zusatz <span class="hint">z. B. 710</span></label>
+            <input class="sekunda" type="number" min="0" step="1" value="0" placeholder="710">
+          </div>
+        </div>
+
+        <div class="formula">
+          <strong>Rechenweg:</strong><br>
+          Paletten × 10.800 − Anbruch Start × 180 + Anbruch Ende × 180 + Zusatz
+          <div class="liveFormula"></div>
+        </div>
+
+        <div class="result">
+          <div class="resultLabel">Ergebnis</div>
+          <div class="resultValue">0</div>
+          <div class="resultSmall">Berechneter Wert</div>
+        </div>
+
+        <div class="actions">
+          <button class="secondary resetBtn" type="button">Zurücksetzen</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <p class="footer">Die Eingaben werden lokal im Browser gespeichert. Feste Rechenwerte: 1 Palette = 10.800 und 1 Stapel = 180.</p>
+</main>
+
+<script>
+const PALETTE = 10800;
+const STAPEL = 180;
+const fmt = new Intl.NumberFormat('de-DE');
+
+function valueOf(el){
+  const n = Number(el.value);
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+
+function updateCard(card){
+  const paletten = valueOf(card.querySelector('.paletten'));
+  const sekunda = valueOf(card.querySelector('.sekunda'));
+  const start = valueOf(card.querySelector('.start'));
+  const ende = valueOf(card.querySelector('.ende'));
+
+  const result = paletten * PALETTE - start * STAPEL + ende * STAPEL + sekunda;
+
+  card.querySelector('.resultValue').textContent = fmt.format(result);
+  card.querySelector('.liveFormula').innerHTML =
+    '<br><strong>Aktuell:</strong> ' +
+    fmt.format(paletten) + ' × 10.800 − ' +
+    fmt.format(start) + ' × 180 + ' +
+    fmt.format(ende) + ' × 180 + ' +
+    fmt.format(sekunda) + ' = <strong>' +
+    fmt.format(result) + '</strong>';
+
+  save();
+}
+
+function save(){
+  const data = {
+    datum: document.querySelector('#datum').value,
+    stalls: [...document.querySelectorAll('.card')].map(card => ({
+      paletten: card.querySelector('.paletten').value,
+      sekunda: card.querySelector('.sekunda').value,
+      start: card.querySelector('.start').value,
+      ende: card.querySelector('.ende').value
+    }))
+  };
+  localStorage.setItem('rechnerDaten', JSON.stringify(data));
+}
+
+function load(){
+  const saved = localStorage.getItem('rechnerDaten');
+  if(!saved) return;
+  try{
+    const data = JSON.parse(saved);
+    if(data.datum) document.querySelector('#datum').value = data.datum;
+
+    document.querySelectorAll('.card').forEach((card, i) => {
+      const s = data.stalls && data.stalls[i];
+      if(!s) return;
+      card.querySelector('.paletten').value = s.paletten ?? 0;
+      card.querySelector('.sekunda').value = s.sekunda ?? 0;
+      card.querySelector('.start').value = s.start ?? 0;
+      card.querySelector('.ende').value = s.ende ?? 0;
+    });
+  }catch(e){}
+}
+
+document.querySelectorAll('.card').forEach(card => {
+  card.querySelectorAll('input[type="number"]').forEach(input => {
+    input.addEventListener('input', () => updateCard(card));
+  });
+
+  card.querySelector('.resetBtn').addEventListener('click', () => {
+    card.querySelectorAll('input[type="number"]').forEach(input => input.value = 0);
+    updateCard(card);
+  });
+});
+
+document.querySelector('#datum').addEventListener('change', save);
+
+load();
+
+if(!document.querySelector('#datum').value){
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  document.querySelector('#datum').value = local;
+}
+
+document.querySelectorAll('.card').forEach(updateCard);
+</script>
+</body>
+</html>
